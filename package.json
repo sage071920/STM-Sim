@@ -1,0 +1,35 @@
+{
+  "name": "stm-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulator für NUCLEO-L152RE + Base-Shield V1.1 (Arduino-Framework, C++)",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "vite build --logLevel warn && node server/src/main.ts",
+    "serve": "node server/src/main.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "node server/src/cli/check.ts",
+    "export": "node server/src/cli/export.ts"
+  },
+  "dependencies": {
+    "chokidar": "^6.0.0",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.0",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

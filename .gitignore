@@ -1,0 +1,9 @@
+node_modules/
+build/
+web/dist/
+compile_commands.json
+.DS_Store
+*.log
+export/
+IMG_0074.jpeg
+stm-sim.config.json

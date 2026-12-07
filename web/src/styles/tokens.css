@@ -1,0 +1,114 @@
+/* Design tokens. Direction: engineering datasheet / measurement lab –
+   warm paper, hairline rules, condensed labels, monospaced values, one signal colour. */
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --color-paper: oklch(96.2% 0.009 85);
+  --color-paper-raised: oklch(98.6% 0.005 85);
+  --color-paper-sunken: oklch(92.8% 0.012 85);
+  --color-bench: oklch(89.5% 0.014 85);
+  --color-grid: oklch(84% 0.02 85 / 0.55);
+
+  /* ink */
+  --color-ink: oklch(21% 0.012 260);
+  --color-ink-soft: oklch(41% 0.014 260);
+  --color-ink-faint: oklch(58% 0.014 260);
+  --color-rule: oklch(79% 0.014 85);
+  --color-rule-strong: oklch(30% 0.012 260);
+
+  /* signal colours (semantic) */
+  --color-accent: oklch(56% 0.2 32);
+  --color-accent-soft: oklch(56% 0.2 32 / 0.12);
+  --color-ok: oklch(52% 0.14 152);
+  --color-ok-soft: oklch(52% 0.14 152 / 0.14);
+  --color-warn: oklch(62% 0.15 72);
+  --color-warn-soft: oklch(78% 0.15 85 / 0.24);
+  --color-error: oklch(50% 0.2 27);
+  --color-error-soft: oklch(50% 0.2 27 / 0.1);
+  --color-info: oklch(50% 0.13 250);
+  --color-high: oklch(56% 0.2 32);
+  --color-low: oklch(79% 0.014 85);
+
+  /* terminal (serial monitor) */
+  --color-terminal: oklch(22% 0.016 255);
+  --color-terminal-ink: oklch(90% 0.03 140);
+  --color-terminal-dim: oklch(64% 0.03 255);
+
+  /* type */
+  --font-ui: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-title: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  --tracking-label: 0.09em;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --gutter: clamp(0.75rem, 0.4rem + 1.4vw, 1.75rem);
+
+  /* shape and depth */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-board: 0 1px 0 oklch(100% 0 0 / 0.5) inset, 0 18px 30px -18px oklch(25% 0.03 260 / 0.45),
+    0 3px 6px -2px oklch(25% 0.03 260 / 0.3);
+  --shadow-raised: 0 1px 2px oklch(25% 0.03 260 / 0.12);
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-normal: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --focus-ring: 2px solid var(--color-info);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-paper: oklch(19.5% 0.014 255);
+  --color-paper-raised: oklch(23.5% 0.016 255);
+  --color-paper-sunken: oklch(16.5% 0.014 255);
+  --color-bench: oklch(15% 0.012 255);
+  --color-grid: oklch(40% 0.03 255 / 0.35);
+
+  --color-ink: oklch(93% 0.012 85);
+  --color-ink-soft: oklch(76% 0.014 85);
+  --color-ink-faint: oklch(60% 0.016 255);
+  --color-rule: oklch(34% 0.018 255);
+  --color-rule-strong: oklch(78% 0.014 85);
+
+  --color-accent: oklch(74% 0.16 55);
+  --color-accent-soft: oklch(74% 0.16 55 / 0.16);
+  --color-ok: oklch(74% 0.16 152);
+  --color-ok-soft: oklch(74% 0.16 152 / 0.16);
+  --color-warn: oklch(80% 0.15 85);
+  --color-warn-soft: oklch(80% 0.15 85 / 0.16);
+  --color-error: oklch(70% 0.19 27);
+  --color-error-soft: oklch(70% 0.19 27 / 0.16);
+  --color-info: oklch(74% 0.12 250);
+  --color-high: oklch(74% 0.16 55);
+  --color-low: oklch(34% 0.018 255);
+
+  --color-terminal: oklch(13% 0.012 255);
+  --color-terminal-ink: oklch(88% 0.09 145);
+  --color-terminal-dim: oklch(58% 0.03 255);
+
+  --shadow-board: 0 22px 40px -18px oklch(0% 0 0 / 0.8), 0 3px 8px -2px oklch(0% 0 0 / 0.6);
+  --shadow-raised: 0 1px 2px oklch(0% 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

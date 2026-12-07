@@ -1,0 +1,520 @@
+/* The rendered board. Its colours are those of the real hardware and do not follow the
+   page theme – only the figure around it does. */
+
+.board-svg {
+  --pcb: #1d7a43;
+  --pcb-edge: #23894c;
+  --silk: #e6f1e3;
+  --pad: #c3c8cf;
+  --gold: #d2a93f;
+  --gold-dark: #7d5d17;
+  --part-black: #1a1b1e;
+  --part-dark: #2b2d33;
+  --metal: #b9bec6;
+  --metal-dark: #7c828c;
+  --nucleo: #e9ecf2;
+  --nucleo-ink: #2c56b8;
+  --lcd-pcb: #25864a;
+  --lcd-blue: #1f3fd0;
+  --lcd-dot: #2b4ee6;
+  --lcd-dot-on: #f2f6ff;
+  --dip-blue: #1c5fd8;
+  --trimmer-blue: #2a66cf;
+  --segment-off: #9b8f86;
+  --segment-on: #ff3b1f;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 12px oklch(20% 0.03 260 / 0.35)) drop-shadow(0 2px 2px oklch(20% 0.03 260 / 0.35));
+  font-family: var(--font-mono);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---- shield ---- */
+
+.pcb {
+  fill: var(--pcb);
+}
+
+.pcb-edge {
+  fill: none;
+  stroke: var(--pcb-edge);
+  stroke-width: 1.5;
+}
+
+.silk {
+  fill: var(--silk);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.silk--small {
+  opacity: 0.8;
+}
+
+.pad,
+.header-pin,
+.chip-pin,
+.ic-leg,
+.tact-legs {
+  fill: var(--pad);
+}
+
+.wire {
+  stroke: var(--pad);
+  stroke-width: 1.1;
+}
+
+.resistor-body {
+  fill: #5fa8c9;
+}
+
+.resistor-band {
+  fill: #8a5a2b;
+}
+
+.resistor-band--dark {
+  fill: #23262b;
+}
+
+.socket-pad {
+  fill: #cfd3d9;
+}
+
+.socket-gold {
+  fill: var(--gold);
+  stroke: var(--gold-dark);
+  stroke-width: 0.8;
+}
+
+.socket-hole,
+.hole,
+.header-hole {
+  fill: #0d0e10;
+}
+
+.hole-ring {
+  fill: #d9c98a;
+}
+
+.header-body,
+.ic-body,
+.chip-body,
+.lcd-bezel {
+  fill: var(--part-black);
+}
+
+.header-body--pins {
+  fill: var(--part-dark);
+}
+
+.ic-notch,
+.chip-dot {
+  fill: #3a3d44;
+}
+
+.cap-can {
+  fill: #16171a;
+}
+
+.cap-top {
+  fill: var(--metal);
+}
+
+.cap-vent {
+  fill: none;
+  stroke: var(--metal-dark);
+  stroke-width: 1;
+}
+
+.tantalum {
+  fill: #c53a2b;
+}
+
+.jumper,
+.jumper-cap {
+  fill: #17181b;
+  stroke: #4a4d55;
+  stroke-width: 0.6;
+}
+
+.ir-led {
+  fill: #dfe6ee;
+  opacity: 0.75;
+}
+
+.ir-led-core {
+  fill: #f7fbff;
+}
+
+.hit-area {
+  fill: transparent;
+}
+
+/* ---- operable parts: shared behaviour ---- */
+
+.control {
+  cursor: pointer;
+  outline: none;
+}
+
+.control:focus-visible {
+  outline: 2px solid #ffe14d;
+  outline-offset: 2px;
+}
+
+/* ---- LEDs ---- */
+
+.led-base {
+  fill: #101113;
+}
+
+.led-dome--red {
+  fill: #6a1b14;
+}
+
+.led-dome--green {
+  fill: #175c2c;
+}
+
+.led-dome--yellow {
+  fill: #6e5a12;
+}
+
+.led-lit--red {
+  fill: #ff5238;
+}
+
+.led-lit--green {
+  fill: #5dff92;
+}
+
+.led-lit--yellow {
+  fill: #ffe14a;
+}
+
+.led-shine {
+  fill: #fff;
+  opacity: 0.38;
+}
+
+.led-halo,
+.halos {
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ---- 7-segment ---- */
+
+.digit-shadow {
+  fill: #0c3a1f;
+  opacity: 0.6;
+}
+
+.digit-package {
+  fill: #b4b8bf;
+}
+
+.digit-face {
+  fill: #7d828b;
+}
+
+.segment-off {
+  fill: var(--segment-off);
+  opacity: 0.55;
+}
+
+.segment-lit {
+  fill: var(--segment-on);
+  stroke: var(--segment-on);
+  stroke-width: 2.4;
+  stroke-opacity: 0.28;
+  stroke-linejoin: round;
+}
+
+/* ---- DIP switch ---- */
+
+.dip-body {
+  fill: var(--dip-blue);
+}
+
+.dip-slot {
+  fill: #0f3a8c;
+}
+
+.dip-slider {
+  fill: #f4f6fa;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* slot height 21 - slider 9.5 - 2 x 1 margin */
+.dip-switch.is-on .dip-slider {
+  transform: translateY(-9.5px);
+}
+
+.dip-number {
+  fill: #f4f6fa;
+  font-weight: 500;
+}
+
+.dip-switch:hover .dip-slot {
+  fill: #0a2d70;
+}
+
+.dip-switch.is-on .dip-slot {
+  fill: #0b3276;
+}
+
+/* ---- tact switches ---- */
+
+.tact-body {
+  fill: var(--metal);
+  stroke: var(--metal-dark);
+  stroke-width: 0.8;
+}
+
+.tact-rivet,
+.tact-well {
+  fill: #17181b;
+}
+
+.tact-cap {
+  fill: #2c2e34;
+  stroke: #54575f;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.tact-cap--user {
+  fill: #2f6fe0;
+  stroke: #8fb4f5;
+}
+
+.tact:hover .tact-cap {
+  stroke: #f4f6fa;
+}
+
+.tact.is-pressed .tact-cap {
+  transform: scale(0.84);
+  fill: #0d0e10;
+}
+
+.tact.is-pressed .tact-cap--user {
+  fill: #184aa6;
+}
+
+.tact-latch-ring {
+  fill: none;
+  stroke: #ffe14d;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2.4;
+  opacity: 0;
+}
+
+.tact.is-latched .tact-latch-ring {
+  opacity: 1;
+}
+
+/* ---- trimmers and jumper ---- */
+
+.trimmer-body {
+  fill: var(--trimmer-blue);
+  stroke: #1b469a;
+  stroke-width: 0.8;
+}
+
+.trimmer-ring {
+  fill: #1b469a;
+}
+
+.trimmer-knob {
+  fill: #c9cdd4;
+  stroke: #8d939d;
+  stroke-width: 1;
+}
+
+.trimmer-slot {
+  fill: #6c727c;
+}
+
+.trimmer-mark {
+  fill: #ffe14d;
+}
+
+.trimmer:hover .trimmer-knob,
+.trimmer.is-dragging .trimmer-knob {
+  fill: #eef0f4;
+}
+
+.trimmer {
+  cursor: grab;
+  touch-action: none;
+}
+
+.trimmer.is-dragging {
+  cursor: grabbing;
+}
+
+.readout-box {
+  fill: #0e1114;
+  stroke: #ffe14d;
+  stroke-width: 0.5;
+  opacity: 0.92;
+}
+
+.readout-text {
+  fill: #ffe14d;
+  font-weight: 500;
+}
+
+.jumper-select .jumper-cap {
+  fill: #d93a2b;
+  stroke: #7a1c13;
+}
+
+.jumper-select.is-off .jumper-cap {
+  fill: #5b5e66;
+  stroke: #33363c;
+}
+
+.jumper-select:hover .header-body {
+  fill: #33363c;
+}
+
+/* ---- Nucleo ---- */
+
+.nucleo-shadow {
+  fill: #0a2a17;
+  opacity: 0.45;
+}
+
+.nucleo-pcb {
+  fill: var(--nucleo);
+  stroke: #c5cad4;
+  stroke-width: 1;
+}
+
+.nucleo-silk {
+  fill: var(--nucleo-ink);
+  letter-spacing: 0.02em;
+}
+
+.nucleo-silk--strong {
+  font-weight: 600;
+}
+
+.nucleo-slot {
+  fill: #9aa0ab;
+}
+
+.nucleo-sticker {
+  fill: #fff;
+  stroke: #cfd4dc;
+  stroke-width: 0.6;
+}
+
+.nucleo-sticker-text {
+  fill: #111;
+  font-weight: 600;
+  font-family: var(--font-ui);
+}
+
+.st-logo {
+  fill: var(--nucleo-ink);
+}
+
+.st-logo--small {
+  opacity: 0.8;
+}
+
+.smd {
+  fill: #c9ad84;
+  stroke: #8f96a1;
+  stroke-width: 0.4;
+}
+
+.smd--dark,
+.crystal {
+  fill: #2d2f35;
+}
+
+.crystal {
+  fill: #b9bec6;
+  stroke: #858b95;
+  stroke-width: 0.6;
+}
+
+.tantalum-smd {
+  fill: #c9872f;
+}
+
+.usb {
+  fill: #b9bec6;
+  stroke: #7c828c;
+  stroke-width: 0.8;
+}
+
+.usb-inner {
+  fill: #2b2d33;
+}
+
+.smd-led {
+  fill: #f1f3f6;
+  stroke: #9aa0ab;
+  stroke-width: 0.5;
+}
+
+.smd-led--power {
+  fill: #ff5238;
+}
+
+.smd-led--com {
+  fill: #ff6a3d;
+}
+
+.smd-led-lit {
+  fill: #6dff9c;
+}
+
+/* ---- LCD ---- */
+
+.lcd-pcb {
+  fill: var(--lcd-pcb);
+  stroke: #1c6d3b;
+  stroke-width: 1;
+}
+
+.screw {
+  fill: #cfd3d9;
+  stroke: #878d97;
+  stroke-width: 0.8;
+}
+
+.screw-slot {
+  fill: #6c727c;
+}
+
+.lcd-glass {
+  fill: #0b1030;
+}
+
+.lcd-screen {
+  fill: var(--lcd-blue);
+}
+
+.lcd-dot {
+  fill: var(--lcd-dot);
+}
+
+.lcd-dot.is-on {
+  fill: var(--lcd-dot-on);
+}
+
+.lcd-matrix.is-uninitialised .lcd-dot.is-on {
+  fill: #7f9bff;
+}

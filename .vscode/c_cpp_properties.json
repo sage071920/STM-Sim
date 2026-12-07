@@ -1,0 +1,21 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "STM-Sim",
+      "includePath": [
+        "${workspaceFolder}/sim/core/include",
+        "${workspaceFolder}/sim/core/vendor/stm32duino",
+        "${workspaceFolder}/sim/core/libs/PortOut",
+        "${workspaceFolder}/sim/core/libs/PortIn",
+        "${fileDirname}"
+      ],
+      "defines": ["ARDUINO=10819", "ARDUINO_ARCH_STM32", "ARDUINO_NUCLEO_L152RE", "STM32L1xx"],
+      "compilerPath": "/usr/bin/clang++",
+      "compilerArgs": ["-funsigned-char"],
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++17",
+      "intelliSenseMode": "macos-clang-arm64"
+    }
+  ]
+}

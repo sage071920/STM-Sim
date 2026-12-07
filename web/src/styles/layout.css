@@ -1,0 +1,291 @@
+/* Page structure: header, then the stage (board) next to the instrument column. */
+
+#app {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 1840px;
+  margin: 0 auto;
+  padding: var(--gutter);
+}
+
+/* ---- header ---- */
+
+.top-bar {
+  display: grid;
+  grid-template-columns: auto minmax(12rem, 22rem) auto 1fr;
+  align-items: end;
+  gap: var(--space-4) var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-rule-strong);
+}
+
+.brand__mark {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.brand__dot {
+  margin: 0 0.08em;
+  color: var(--color-accent);
+}
+
+.brand__sub {
+  margin-top: var(--space-1);
+}
+
+.top-bar__program {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.top-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sketch-select {
+  flex: 1 1 10rem;
+  min-width: 0;
+  font-family: var(--font-mono);
+}
+
+.new-sketch {
+  display: flex;
+  flex: 1 1 100%;
+  gap: var(--space-2);
+}
+
+.new-sketch[hidden] {
+  display: none;
+}
+
+.new-sketch .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top-bar__error {
+  grid-column: 1 / -1;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-error);
+  background: var(--color-error-soft);
+  font-size: var(--text-sm);
+}
+
+.status-chip {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 999px;
+  background: var(--color-paper-raised);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-chip__lamp {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-ink-faint);
+}
+
+.status-chip[data-tone='ok'] .status-chip__lamp {
+  background: var(--color-ok);
+  box-shadow: 0 0 0 3px var(--color-ok-soft);
+}
+
+.status-chip[data-tone='busy'] .status-chip__lamp {
+  background: var(--color-info);
+  animation: lamp-pulse 900ms ease-in-out infinite;
+}
+
+.status-chip[data-tone='warn'] .status-chip__lamp {
+  background: var(--color-warn);
+}
+
+.status-chip[data-tone='error'] {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+}
+
+.status-chip[data-tone='error'] .status-chip__lamp {
+  background: var(--color-error);
+}
+
+@keyframes lamp-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---- workbench ---- */
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 29vw, 29rem);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.workbench__stage,
+.workbench__instruments {
+  display: grid;
+  /* minmax(0, ...) lets the board scroll inside its figure instead of widening the page */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---- board figure ---- */
+
+.figure__plate {
+  position: relative;
+  border: 1px solid var(--color-rule-strong);
+  background:
+    linear-gradient(var(--color-bench), var(--color-bench)) padding-box,
+    var(--color-bench);
+  box-shadow: 6px 6px 0 var(--color-rule);
+}
+
+/* crop marks in the corners, like on a technical drawing */
+.figure__plate::before,
+.figure__plate::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--color-accent);
+  pointer-events: none;
+}
+
+.figure__plate::before {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.figure__plate::after {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+/* The padding sits on the scroll container so that the board's drop shadow is not clipped. */
+.figure__scroll {
+  padding: clamp(0.75rem, 0.3rem + 1.6vw, 2rem);
+  padding-bottom: clamp(1.5rem, 1rem + 1.6vw, 2.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.figure__scroll .board-svg {
+  min-width: 620px;
+}
+
+.figure.is-stale .board-svg {
+  opacity: 0.55;
+}
+
+.figure__notice {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  z-index: 1;
+  max-width: min(46rem, 90%);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-rule-strong);
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+}
+
+.figure__notice[data-tone='error'] {
+  border-color: var(--color-error);
+  border-left-width: 4px;
+}
+
+.figure__notice[data-tone='warn'] {
+  border-left: 4px solid var(--color-warn);
+}
+
+.figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.figure__clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.figure__time {
+  min-width: 6.5ch;
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  text-align: right;
+}
+
+.figure__help {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-ink-faint);
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 1180px) {
+  .top-bar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .top-bar__controls {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .top-bar {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .status-chip {
+    justify-self: start;
+  }
+
+  .figure__clock {
+    margin-left: 0;
+  }
+}

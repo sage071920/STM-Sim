@@ -1,0 +1,379 @@
+/* Instrument column: program state, serial monitor, pin monitor; and the hints strip. */
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--color-rule-strong);
+  background: var(--color-paper-raised);
+  box-shadow: 4px 4px 0 var(--color-rule);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.panel__title {
+  margin-right: auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.panel__index {
+  margin-right: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.tag {
+  padding: 0.1rem var(--space-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+/* ---- 01 program / problems ---- */
+
+.problems {
+  border-left: 4px solid var(--color-rule-strong);
+}
+
+.problems[data-tone='ok'] {
+  border-left-color: var(--color-ok);
+}
+
+.problems[data-tone='busy'] {
+  border-left-color: var(--color-info);
+}
+
+.problems[data-tone='warn'] {
+  border-left-color: var(--color-warn);
+}
+
+.problems[data-tone='error'] {
+  border-left-color: var(--color-error);
+}
+
+.problems__summary {
+  padding: var(--space-3) var(--space-3) 0;
+  font-weight: 500;
+}
+
+.problems__detail {
+  padding: var(--space-1) var(--space-3) 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.problems__list {
+  display: grid;
+  gap: 1px;
+  max-height: 16rem;
+  margin-top: var(--space-3);
+  overflow-y: auto;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-rule);
+}
+
+.problem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-paper-raised);
+  font-size: var(--text-sm);
+}
+
+.problem__badge {
+  align-self: start;
+  padding: 0.1rem var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.problem[data-severity='error'] .problem__badge {
+  background: var(--color-error);
+  color: var(--color-paper-raised);
+}
+
+.problem[data-severity='warning'] .problem__badge {
+  background: var(--color-warn-soft);
+  color: var(--color-ink);
+}
+
+.problem__where {
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.problem__text {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.problems__details {
+  margin: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.problems__details summary {
+  cursor: pointer;
+  color: var(--color-ink-soft);
+}
+
+.problems__raw {
+  max-height: 14rem;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  overflow: auto;
+  background: var(--color-paper-sunken);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+.check {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.check .problems__list {
+  justify-self: stretch;
+  margin-top: 0;
+  border: 1px solid var(--color-rule);
+}
+
+.check__summary {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-rule-strong);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.check[data-result='ok'] .check__summary {
+  border-left-color: var(--color-ok);
+  color: var(--color-ink);
+}
+
+.check[data-result='error'] .check__summary {
+  border-left-color: var(--color-error);
+  color: var(--color-ink);
+}
+
+/* ---- 02 serial monitor ---- */
+
+.terminal__screen {
+  position: relative;
+  height: clamp(11rem, 30vh, 22rem);
+  background: var(--color-terminal);
+}
+
+.terminal__output {
+  height: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  color: var(--color-terminal-ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal__empty {
+  position: absolute;
+  inset: var(--space-3);
+  color: var(--color-terminal-dim);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+
+.terminal__send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.terminal__input {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+/* ---- 03 pin monitor ---- */
+
+.pins__port {
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.pins__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.pins__value {
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+.pins__strip {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  border: 1px solid var(--color-rule-strong);
+}
+
+.pin {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 2px 0 3px;
+  border-left: 1px solid var(--color-rule);
+  font-size: var(--text-2xs);
+  line-height: 1.15;
+  cursor: help;
+}
+
+.pin:first-child {
+  border-left: 0;
+}
+
+/* nibble separators make the bit positions readable */
+.pin:nth-child(4n + 1):not(:first-child) {
+  border-left-color: var(--color-rule-strong);
+}
+
+.pin__number {
+  color: var(--color-ink-faint);
+  font-size: 0.625rem;
+}
+
+.pin[data-wired='true'] .pin__number {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.pin__mode {
+  min-height: 1.15em;
+  font-weight: 600;
+}
+
+.pin__level {
+  width: 100%;
+  min-height: 1.3em;
+  font-family: var(--font-mono);
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.pin[data-kind='none'] .pin__mode {
+  color: var(--color-ink-faint);
+  font-weight: 400;
+}
+
+.pin[data-state='high'] .pin__level {
+  background: var(--color-high);
+  color: var(--color-paper-raised);
+}
+
+.pin[data-state='low'] .pin__level {
+  background: var(--color-paper-sunken);
+}
+
+.pin[data-state='toggling'] .pin__level {
+  background: linear-gradient(90deg, var(--color-high) 50%, var(--color-paper-sunken) 50%);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.pin[data-state='floating'] .pin__level {
+  background: repeating-linear-gradient(135deg, var(--color-warn-soft) 0 3px, transparent 3px 6px);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.pin[data-kind='output'] {
+  box-shadow: inset 0 2px 0 var(--color-ink);
+}
+
+.pin[data-kind='special'] {
+  box-shadow: inset 0 2px 0 var(--color-info);
+}
+
+.pins__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+/* ---- hints ---- */
+
+.hints {
+  border: 1px solid var(--color-warn);
+  border-left-width: 4px;
+  background: var(--color-paper-raised);
+}
+
+.hints__title {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.hints__list {
+  display: grid;
+}
+
+.hint {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, auto) 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.hint:first-child {
+  border-top: 0;
+}
+
+.hint__pin {
+  padding: 0.05rem var(--space-2);
+  background: var(--color-warn-soft);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-align: center;
+}
+
+.hint__time {
+  font-size: var(--text-xs);
+  color: var(--color-ink-faint);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .hint {
+    grid-template-columns: auto 1fr;
+  }
+
+  .hint__time {
+    grid-column: 2;
+  }
+}

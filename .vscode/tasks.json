@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "STM-Sim: Simulator starten",
+      "detail": "Startet den Simulator. Danach baut jedes Speichern einer Datei unter sketches/ das Programm neu.",
+      "type": "shell",
+      "command": "npm start",
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        "owner": "stm-sim",
+        "source": "STM-Sim",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[build\\] start",
+          "endsPattern": "^\\[build\\] ende|^STM-Sim läuft"
+        }
+      }
+    },
+    {
+      "label": "STM-Sim: Aktuelles Programm mit echtem Compiler prüfen (PlatformIO)",
+      "detail": "Übersetzt das Programm der geöffneten Datei für das echte NUCLEO-L152RE.",
+      "type": "shell",
+      "command": "npm run check -- \"${fileDirnameBasename}\"",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "STM-Sim: Aktuelles Programm als PlatformIO-Projekt exportieren",
+      "detail": "Erzeugt export/<programm>/ zum Mitnehmen in die Schule.",
+      "type": "shell",
+      "command": "npm run export -- \"${fileDirnameBasename}\"",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "STM-Sim: Tests",
+      "type": "shell",
+      "command": "npm test",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
